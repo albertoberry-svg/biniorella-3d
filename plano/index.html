@@ -35,7 +35,71 @@
   if (emb && 'IntersectionObserver' in w) addEventListener('DOMContentLoaded', function () { new IntersectionObserver(function (e) { w.__FUERA = !e[e.length - 1].isIntersecting; }, { rootMargin: '150px' }).observe(d.body); });
 })();
 </script>
-
+<script>// Idioma de los visores: el de la página desde la que se abren (o el elegido arriba a la derecha).
+// El código escribe siempre en español; aquí se cambia cada texto por su traducción [en, fr, de].
+(function () {
+  var w = window, d = document, TX = {"El 3D se ha parado · Tocar para volver a abrirlo":["The 3D view has stopped · Tap to open it again","La vue 3D s'est arrêtée · Touchez pour la rouvrir","Die 3D-Ansicht wurde angehalten · Zum erneuten Öffnen tippen"],"Cenital":["Top view","Dessus","Von oben"],"Cargando la finca en 3D…":["Loading the estate in 3D…","Chargement de la propriété en 3D…","Das Anwesen wird in 3D geladen…"],"Cargando relieve…":["Loading the terrain…","Chargement du relief…","Gelände wird geladen…"],"Cargando ortofoto…":["Loading the aerial photo…","Chargement de la photo aérienne…","Luftbild wird geladen…"],"Plantando 170.000 árboles…":["Planting 170,000 trees…","Plantation de 170 000 arbres…","170.000 Bäume werden gepflanzt…"],"Levantando edificios…":["Raising the buildings…","Construction des bâtiments…","Gebäude werden errichtet…"],"Error al cargar el 3D:":["The 3D view could not be loaded:","La vue 3D n'a pas pu se charger :","Die 3D-Ansicht konnte nicht geladen werden:"],"⤢ Ver en 3D a pantalla completa":["⤢ View in 3D full screen","⤢ Voir en 3D en plein écran","⤢ In 3D im Vollbild ansehen"],"☰ Menú":["☰ Menu","☰ Menu","☰ Menü"],"Menú":["Menu","Menu","Menü"],"Biniorella · Parcelas A, B y C":["Biniorella · Plots A, B and C","Biniorella · Parcelles A, B et C","Biniorella · Grundstücke A, B und C"],"Relieve y LiDAR del IGN · Ortofotos PNOA y Govern 2023 · Edificios del Catastro en 3D":["Terrain and LiDAR from the IGN · PNOA and Govern 2023 aerial photos · Land Registry buildings in 3D","Relief et LiDAR de l'IGN · Orthophotos PNOA et Govern 2023 · Bâtiments du cadastre en 3D","Gelände und LiDAR des IGN · Orthofotos PNOA und Govern 2023 · Katastergebäude in 3D"],"Parcela":["Plot","Parcelle","Grundstück"],"Sup. real":["Actual area","Surface réelle","Fläche"],"Cotas":["Elevation","Altitude","Höhe"],"En venta (B + C)":["For sale (B + C)","À vendre (B + C)","Zu verkaufen (B + C)"],"219.454 m²":["219,454 m²","219 454 m²","219.454 m²"],"200.506 m²":["200,506 m²","200 506 m²","200.506 m²"],"200.759 m²":["200,759 m²","200 759 m²","200.759 m²"],"401.265 m²":["401,265 m²","401 265 m²","401.265 m²"],"🌊 Playa de Camp de Mar a ~":["🌊 Camp de Mar beach is ~","🌊 Plage de Camp de Mar à ~","🌊 Strand von Camp de Mar: ca. "],"m de la parcela C":["m from plot C","m de la parcelle C","m von Grundstück C"],"Parcelas":["Plots","Parcelles","Grenzen"],"Etiquetas":["Labels","Noms","Namen"],"Árboles":["Trees","Arbres","Bäume"],"Edificios":["Buildings","Bâtiments","Gebäude"],"Vista 3D":["3D view","Vue 3D","3D-Ansicht"],"Girar":["Rotate","Tourner","Drehen"],"Sombras":["Shadows","Ombres","Schatten"],"Ir a":["Go to","Aller à","Gehe zu"],"Volar hasta la casa de la parcela B":["Fly to the house on plot B","Voler jusqu'à la maison de la parcelle B","Zum Haus auf Grundstück B fliegen"],"Volar hasta la casa de la parcela C":["Fly to the house on plot C","Voler jusqu'à la maison de la parcelle C","Zum Haus auf Grundstück C fliegen"],"Volar hasta la playa y los hoteles":["Fly to the beach and the hotels","Voler jusqu'à la plage et aux hôtels","Zum Strand und zu den Hotels fliegen"],"Animación":["Animation","Animation","Animation"],"🚁 Helicóptero":["🚁 Helicopter","🚁 Hélicoptère","🚁 Hubschrauber"],"☀ Soleamiento":["☀ Sun study","☀ Soleil","☀ Sonnenlauf"],"Relieve ×":["Terrain ×","Relief ×","Gelände ×"],"Colores":["Colours","Couleurs","Farben"],"Arrastra para girar · rueda o pellizco para zoom · clic derecho / dos dedos para desplazar.":["Drag to rotate · wheel or pinch to zoom · right-click / two fingers to pan.","Faites glisser pour tourner · molette ou pincement pour zoomer · clic droit / deux doigts pour déplacer.","Ziehen zum Drehen · Mausrad oder zwei Finger zum Zoomen · Rechtsklick / zwei Finger zum Verschieben."],"Recreación 3D aproximada: fachadas, vegetación, sombrillas y luces no son una medición.":["Approximate 3D rendering: façades, vegetation, parasols and lights are not a survey.","Rendu 3D approximatif : façades, végétation, parasols et lumières ne sont pas un relevé.","Ungefähre 3D-Darstellung: Fassaden, Vegetation, Sonnenschirme und Lichter sind keine Vermessung."],"Datos: © IGN-CNIG (PNOA, MDT, LiDAR) · © Govern de les Illes Balears · D. G. del Catastro · © colaboradores de OpenStreetMap · Plano ESTOP C290118C-3.":["Data: © IGN-CNIG (PNOA, DTM, LiDAR) · © Govern de les Illes Balears · D. G. del Catastro · © OpenStreetMap contributors · ESTOP plan C290118C-3.","Données : © IGN-CNIG (PNOA, MNT, LiDAR) · © Govern de les Illes Balears · D. G. del Catastro · © contributeurs d'OpenStreetMap · Plan ESTOP C290118C-3.","Daten: © IGN-CNIG (PNOA, DGM, LiDAR) · © Govern de les Illes Balears · D. G. del Catastro · © OpenStreetMap-Mitwirkende · Plan ESTOP C290118C-3."],"☀ Estudio de soleamiento · Camp de Mar":["☀ Sun study · Camp de Mar","☀ Étude d'ensoleillement · Camp de Mar","☀ Sonnenlauf · Camp de Mar"],"21 dic":["21 Dec","21 déc.","21. Dez."],"21 mar":["21 Mar","21 mars","21. März"],"21 jun":["21 Jun","21 juin","21. Juni"],"23 sep":["23 Sep","23 sept.","23. Sept."],"Fecha":["Date","Date","Datum"],"Hora":["Time","Heure","Uhrzeit"],"Velocidad":["Speed","Vitesse","Tempo"],"🌦 Meteorología real":["🌦 Real weather","🌦 Météo réelle","🌦 Echtes Wetter"],"Desactivada (cielo despejado)":["Off (clear sky)","Désactivée (ciel dégagé)","Aus (klarer Himmel)"],"Sin datos":["No data","Pas de données","Keine Daten"],"Cargando datos del tiempo…":["Loading weather data…","Chargement des données météo…","Wetterdaten werden geladen…"],"Open-Meteo saturado, reintentando…":["Open-Meteo is busy, trying again…","Open-Meteo saturé, nouvel essai…","Open-Meteo ist überlastet, neuer Versuch…"],"servidor saturado":["server busy","serveur saturé","Server überlastet"],"sin datos":["no data","pas de données","keine Daten"],"sin conexión":["no connection","pas de connexion","keine Verbindung"],"Sin datos del tiempo":["No weather data","Pas de données météo","Keine Wetterdaten"],"(sin previsión: mismo día de {0})":["(no forecast: same day in {0})","(pas de prévision : même jour de {0})","(keine Vorhersage: gleicher Tag {0})"],"nubes {0} % · viento {1} m/s del {2} · lluvia {3} mm/h":["clouds {0}% · wind {1} m/s from {2} · rain {3} mm/h","nuages {0} % · vent {1} m/s de {2} · pluie {3} mm/h","Wolken {0} % · Wind {1} m/s aus {2} · Regen {3} mm/h"],"tormenta":["thunderstorm","orage","Gewitter"],"niebla":["fog","brouillard","Nebel"],"datos Open-Meteo.com":["data Open-Meteo.com","données Open-Meteo.com","Daten Open-Meteo.com"],"Altura {0}° · Azimut {1}° {2}":["Elevation {0}° · Azimuth {1}° {2}","Hauteur {0}° · Azimut {1}° {2}","Höhe {0}° · Azimut {1}° {2}"],"Luna {0} · {1} % · {2}":["Moon: {0} · {1}% · {2}","Lune : {0} · {1} % · {2}","Mond: {0} · {1} % · {2}"],"Amanece {0} · Anochece {1} · {2} h {3} min de sol":["Sunrise {0} · Sunset {1} · {2} h {3} min of sun","Lever {0} · Coucher {1} · {2} h {3} min de soleil","Aufgang {0} · Untergang {1} · {2} Std. {3} Min. Sonne"],"sobre el horizonte":["above the horizon","au-dessus de l'horizon","über dem Horizont"],"bajo el horizonte":["below the horizon","sous l'horizon","unter dem Horizont"],"nueva":["new","nouvelle","Neumond"],"creciente":["waxing crescent","premier croissant","zunehmende Sichel"],"cuarto creciente":["first quarter","premier quartier","erstes Viertel"],"gibosa creciente":["waxing gibbous","gibbeuse croissante","zunehmend"],"llena":["full","pleine","Vollmond"],"gibosa menguante":["waning gibbous","gibbeuse décroissante","abnehmend"],"cuarto menguante":["last quarter","dernier quartier","letztes Viertel"],"menguante":["waning crescent","dernier croissant","abnehmende Sichel"],"día en {0} s":["a day in {0} s","un jour en {0} s","ein Tag in {0} s"],"PARCELA A":["PLOT A","PARCELLE A","GRUNDSTÜCK A"],"PARCELA B":["PLOT B","PARCELLE B","GRUNDSTÜCK B"],"PARCELA C":["PLOT C","PARCELLE C","GRUNDSTÜCK C"],"VENDIDO":["SOLD","VENDU","VERKAUFT"],"Mar Mediterráneo":["Mediterranean Sea","Mer Méditerranée","Mittelmeer"],"Mirador de la Mola":["La Mola viewpoint","Belvédère de la Mola","Aussichtspunkt La Mola"],"Faro de Port d'Andratx":["Port d'Andratx lighthouse","Phare de Port d'Andratx","Leuchtturm Port d'Andratx"],"🚪 Entrar en Biniorella 1 ›":["🚪 Enter Biniorella 1 ›","🚪 Entrer dans Biniorella 1 ›","🚪 Biniorella 1 betreten ›"],"🚪 Entrar en Biniorella 2 ›":["🚪 Enter Biniorella 2 ›","🚪 Entrer dans Biniorella 2 ›","🚪 Biniorella 2 betreten ›"],"Salir ✕":["Exit ✕","Quitter ✕","Beenden ✕"],"POTENCIA":["POWER","PUISSANCE","LEISTUNG"],"ALTURA":["ALTITUDE","ALTITUDE","HÖHE"],"VELOCIDAD":["SPEED","VITESSE","TEMPO"],"RUMBO":["HEADING","CAP","KURS"],"m s.n.m. ·":["m a.s.l. ·","m alt. ·","m ü. M. ·"],"m suelo":["m above ground","m du sol","m über Grund"],"CONTROLES":["CONTROLS","COMMANDES","STEUERUNG"],"0–5 · potencia (0 = motor parado)":["0–5 · power (0 = engine off)","0–5 · puissance (0 = moteur coupé)","0–5 · Leistung (0 = Motor aus)"],"W · subir S · bajar":["W · climb   S · descend","W · monter   S · descendre","W · steigen   S · sinken"],"A · girar a la izquierda D · a la derecha":["A · turn left   D · turn right","A · tourner à gauche   D · à droite","A · nach links   D · nach rechts"],"Ratón adelante · morro abajo = avanzar":["Mouse forward · nose down = move forward","Souris vers l'avant · nez vers le bas = avancer","Maus nach vorn · Nase nach unten = vorwärts"],"Morro nivelado · se queda parado":["Nose level · hovers in place","Nez à l'horizontale · reste sur place","Nase waagerecht · bleibt stehen"],"Esc · salir":["Esc · exit","Échap · quitter","Esc · beenden"],"Joystick «Avanzar»: arriba = avanzar; suelta = parar":["“Forward” joystick: up = move forward; release = stop","Joystick « Avancer » : vers le haut = avancer ; relâcher = arrêter","Joystick „Vorwärts“: nach oben = vorwärts; loslassen = stehen bleiben"],"◀ ▶: girar · ▲▼: subir y bajar · 0–5: potencia":["◀ ▶: turn · ▲▼: climb and descend · 0–5: power","◀ ▶ : tourner · ▲▼ : monter et descendre · 0–5 : puissance","◀ ▶: drehen · ▲▼: steigen und sinken · 0–5: Leistung"],"AVANZAR":["FORWARD","AVANCER","VORWÄRTS"],"0 · motor parado":["0 · engine off","0 · moteur coupé","0 · Motor aus"],"En tierra · pulsa 1 y ▲ para despegar":["On the ground · press 1 and ▲ to take off","Au sol · appuyez sur 1 et ▲ pour décoller","Am Boden · 1 und ▲ drücken zum Abheben"],"En tierra · pulsa 1 y W para despegar":["On the ground · press 1 and W to take off","Au sol · appuyez sur 1 et W pour décoller","Am Boden · 1 und W drücken zum Abheben"],"Rotor listo · ▲ para despegar":["Rotor ready · ▲ to take off","Rotor prêt · ▲ pour décoller","Rotor bereit · ▲ zum Abheben"],"Rotor listo · W para despegar":["Rotor ready · W to take off","Rotor prêt · W pour décoller","Rotor bereit · W zum Abheben"],"Arrancando rotor…":["Starting the rotor…","Démarrage du rotor…","Rotor startet…"],"¡Sin potencia, descenso!":["No power, descending!","Plus de puissance, descente !","Keine Leistung, Sinkflug!"],"En el sitio · empuja el joystick hacia arriba para avanzar":["Hovering · push the joystick up to move forward","Sur place · poussez le joystick vers le haut pour avancer","Schwebeflug · Joystick nach oben schieben, um vorwärts zu fliegen"],"En el sitio · inclina el morro hacia delante para avanzar":["Hovering · tilt the nose forward to move","Sur place · inclinez le nez vers l'avant pour avancer","Schwebeflug · Nase nach vorn neigen, um vorwärts zu fliegen"]}, COL = { en: 0, fr: 1, de: 2 }, OK = { es: 1, en: 1, fr: 1, de: 1 };
+  var url = w.VIEWER_URL || w.__FULL || location.href, embebido = !!(w.__EMBED || /[?&]embed=1/.test(url)), S = null, padre = null, mira = null, MEM = new WeakMap(), I;
+  try { S = w.localStorage; } catch (e) {}
+  try { if (w.parent !== w) padre = w.parent.document.documentElement; } catch (e) {}
+  function par(u) { try { var l = new URL(u, location.href).searchParams.get('lang'); return OK[l] ? l : ''; } catch (e) { return ''; } }
+  function deDonde() {   // la página anterior, si es de esta misma web: ?lang=, biniorella-en, biniorella-de o biniorella
+    try { var r = new URL(d.referrer); if (r.origin !== location.origin) return ''; var m = /\/biniorella(?:-(en|de))?(?:\.html)?$/.exec(r.pathname); return par(r.href) || (m ? m[1] || 'es' : ''); } catch (e) { return ''; }
+  }
+  function elige() {   // mismo orden que el resto de la web
+    var l = par(url) || (OK[w.__LANG] ? w.__LANG : '') || (padre && OK[padre.lang] ? padre.lang : '') || deDonde(); if (l) return l;
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent)) return 'es';
+    try { l = S.getItem('language'); } catch (e) {} if (OK[l]) return l;
+    var n = [navigator.language].concat(navigator.languages || []); for (var i = 0; i < n.length; i++) { l = String(n[i] || '').slice(0, 2).toLowerCase(); if (OK[l]) return l; }
+    return 'en';
+  }
+  function t(s) { var q = TX[s]; return I.l === 'es' || !q ? s : q[COL[I.l]]; }
+  function cambia(v) {   // texto entero o, si no está, los trozos separados por « · »
+    var k = v.replace(/\s+/g, ' ').trim(), x; if (!k || I.l === 'es') return v; x = t(k);
+    if (!TX[k]) { if (k.indexOf(' · ') < 0) return v; x = k.split(' · ').map(t).join(' · '); if (x === k) return v; }
+    return /^\s*/.exec(v)[0] + x + /\s*$/.exec(v)[0];
+  }
+  function nodo(n) {
+    var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|OPTION)$/.test(p.nodeName)) return;
+    var v = n.nodeValue, g = MEM.get(n), r; if (g && g[1] === v) v = g[0]; r = cambia(v); MEM.set(n, [v, r]); if (n.nodeValue !== r) n.nodeValue = r;
+  }
+  function atributos(e) {
+    ['title', 'aria-label'].forEach(function (a) {
+      if (!e.hasAttribute(a)) return; var m = MEM.get(e) || {}, v = e.getAttribute(a), r; if (m[a] && m[a][1] === v) v = m[a][0]; r = cambia(v); m[a] = [v, r]; MEM.set(e, m); if (e.getAttribute(a) !== r) e.setAttribute(a, r);
+    });
+  }
+  function rama(e) {
+    if (e.nodeType === 3) return nodo(e); if (e.nodeType !== 1 || /^(SCRIPT|STYLE|SELECT)$/.test(e.nodeName)) return;
+    atributos(e); if (e.nodeName === 'A') enlace(e); for (var c = e.firstChild; c; c = c.nextSibling) rama(c);
+  }
+  function enlace(a) { if (/sebastiangil\.app\/(PropertyDetail|biniorella-)/.test(a.href)) { var u = I.url(a.href); if (u !== a.href) a.href = u; } }
+  function vigila() {
+    if (I.l === 'es') { if (mira) { mira.disconnect(); mira = null; } return; } if (mira) return;
+    mira = new MutationObserver(function (L) { L.forEach(function (m) { if (m.type === 'childList') m.addedNodes.forEach(rama); else if (m.type === 'characterData') nodo(m.target); else atributos(m.target); }); });
+    mira.observe(d.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['title', 'aria-label'] });
+  }
+  I = w.IDI = {
+    l: 'es', al: [], t: t,
+    f: function (s) { var a = arguments; return t(s).replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); },
+    n: function (x, k) { return x.toLocaleString(I.loc, { minimumFractionDigits: k, maximumFractionDigits: k }); },
+    url: function (u) { try { var x = new URL(u, location.href); if (I.l === 'es' && /^es/i.test(navigator.language || '')) x.searchParams.delete('lang'); else x.searchParams.set('lang', I.l); return x.href; } catch (e) { return u; } },
+    get loc() { return { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE' }[I.l]; },
+    get dir() { return { es: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], fr: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], de: ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'] }[I.l]; },
+    pon: function (l, elegido) {
+      if (!OK[l]) return; I.l = l; d.documentElement.lang = l; vigila(); rama(d.documentElement);
+      if (elegido) { try { S.setItem('language', l); } catch (e) {} try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u); } catch (e) {} }
+      var s = d.getElementById('idi'); if (s) s.value = l; I.al.forEach(function (f) { try { f(l); } catch (e) { console.error(e); } });
+    }
+  };
+  I.pon(elige());
+  if (embebido && padre) new MutationObserver(function () { if (OK[padre.lang] && padre.lang !== I.l) I.pon(padre.lang); }).observe(padre, { attributes: true, attributeFilter: ['lang'] });
+  if (!embebido) d.addEventListener('DOMContentLoaded', function () {
+    var st = d.createElement('style'); st.textContent = "#idi{position:fixed;top:18px;right:18px;z-index:4;height:42px;padding:0 8px;border-radius:14px;border:1px solid var(--line,#fff3);background:var(--glass,var(--panel,#1b1712));color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#idi option{color:#111;background:#fff}@media(max-width:820px){#idi{top:12px;right:12px;height:36px;font-size:16px;padding:0 6px}}"; d.head.appendChild(st);
+    var s = d.createElement('select'); s.id = 'idi'; s.setAttribute('aria-label', 'Idioma / Language'); ['es', 'en', 'fr', 'de'].forEach(function (l) { s.add(new Option(l.toUpperCase(), l)); }); s.value = I.l;
+    s.onchange = function () { I.pon(s.value, 1); s.blur(); }; d.body.appendChild(s);
+  });
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biniorella 3D</title>
@@ -2544,7 +2608,7 @@ const setLoad = t => document.getElementById('load').textContent = t;
     const hs = META.rings[k].map(p => hHR(p[0], p[1])), I = INFO[k];
     tb.insertAdjacentHTML('beforeend', `<tr${I.sold?' class="sold"':''}><td><span class="dot" style="background:${I.color}"></span>${k} · ${I.soc}${I.sold?' <span class="pill">VENDIDO</span>':''}</td><td>${I.real}</td><td>${Math.round(Math.min(...hs))}–${Math.round(Math.max(...hs))} m</td></tr>`);
   }
-  document.getElementById('dist').textContent = META.dist.toLocaleString('es-ES');
+  document.getElementById('dist').textContent = META.dist.toLocaleString(IDI.loc);
 
   // ---------- render ----------
   const canvas = document.getElementById('c');
@@ -3059,10 +3123,10 @@ vec3 emC = vec3(0.0);
     x.fillStyle = 'rgba(14,17,22,.86)'; roundRect(x,4,4,552,212,26); x.fill();
     if (I.sold){ x.strokeStyle = '#d62f2f'; x.lineWidth = 6; roundRect(x,4,4,552,212,26); x.stroke(); }
     x.fillStyle = I.color; x.fillRect(30,40,14,140);
-    x.fillStyle = '#fff'; x.font = `bold 56px ${FONT}`; x.fillText(I.name, 66, 82);
+    x.fillStyle = '#fff'; x.font = `bold 56px ${FONT}`; x.fillText(IDI.t(I.name), 66, 82, 474);
     x.fillStyle = '#9fd8ff'; x.font = `600 46px ${FONT}`; x.fillText(I.soc, 66, 136);
-    x.fillStyle = '#cfd6df'; x.font = `40px ${FONT}`; x.fillText(I.real, 66, 186);
-    if (I.sold){ x.fillStyle = '#d62f2f'; roundRect(x,110,226,340,68,14); x.fill(); x.fillStyle = '#fff'; x.font = `bold 50px ${FONT}`; x.textAlign = 'center'; x.fillText('VENDIDO', 280, 278); }
+    x.fillStyle = '#cfd6df'; x.font = `40px ${FONT}`; x.fillText(IDI.t(I.real), 66, 186);
+    if (I.sold){ x.fillStyle = '#d62f2f'; roundRect(x,110,226,340,68,14); x.fill(); x.fillStyle = '#fff'; x.font = `bold 50px ${FONT}`; x.textAlign = 'center'; x.fillText(IDI.t('VENDIDO'), 280, 278, 320); }
     const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
     const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, depthTest:false, toneMapped:false, fog:false}));
     s.scale.set(392, c.height*0.7, 1); s.renderOrder = 10; return s;
@@ -3141,7 +3205,7 @@ vec3 emC = vec3(0.0);
       shaft.castShadow = true; pole.add(shaft, tip, ring); pole.position.copy(base); pole.visible = showLab; scene.add(pole); labels.push(pole); (window.__marcas = window.__marcas || []).push({k, s, pole, base:base.clone()});
     }
     for (const [tx, pt, big] of [['Camp de Mar', META.beach, false], ['Mar Mediterráneo', META.sea, true]]){
-      const s = makePlace(tx, big); s.position.copy(L(pt[0], pt[1], 0)).add(new THREE.Vector3(0, big ? 30 : 80, 0));
+      const s = makePlace(IDI.t(tx), big); s.position.copy(L(pt[0], pt[1], 0)).add(new THREE.Vector3(0, big ? 30 : 80, 0));
       s.visible = showLab; scene.add(s); labels.push(s);
     }
     // localidades del entorno (posición comprobada sobre la ortofoto)
@@ -3159,7 +3223,7 @@ vec3 emC = vec3(0.0);
     const POI = [["Platja de Palmira", "beach", 452869, 4376461], ["Caló d'en Monjo", "beach", 451032, 4375610], ["Platja de Torà", "beach", 453257, 4376283], ["Castell de Son Mas", "hist", 450541, 4380886], ["Mirador de la Mola", "view", 445785, 4375994], ["Cap Andritxol", "view", 450341, 4375173], ["Faro de Port d'Andratx", "light", 447052, 4377502], ["Cala Blanca", "beach", 448929, 4376527], ["Golf de Andratx", "golf", 450330, 4377060]];
     const ROADS = [["Ma-1", 447793, 4377497], ["Ma-1", 449801, 4379764], ["Ma-1", 452488, 4378076], ["Ma-1030", 446046, 4381290], ["Ma-1030", 448604, 4380617], ["Ma-1012", 453248, 4376921], ["Ma-1012", 453658, 4379495], ["Ma-10", 449782, 4381568], ["Ma-1022", 447287, 4378162], ["Ma-1A", 450868, 4376944], ["Ma-1050", 447619, 4380740], ["Ma-1020", 448118, 4377061], ["Ma-1031", 451064, 4381205], ["Ma-1031", 453863, 4381591]];
     for (const [tx, kind, E, N] of POI){
-      const s = makePOI(tx, kind); s.position.copy(L(E, N, hAny(E, N))).add(new THREE.Vector3(0, 12, 0));
+      const s = makePOI(IDI.t(tx), kind); s.position.copy(L(E, N, hAny(E, N))).add(new THREE.Vector3(0, 12, 0));
       s.visible = showLab; scene.add(s); labels.push(s);
     }
     for (const [ref, E, N] of ROADS){
@@ -3990,7 +4054,7 @@ vec3 emC = vec3(0.0);
       document.getElementById('hhA').textContent = Math.round(S.pos.y/EX);
       document.getElementById('hhG').textContent = Math.max(0, Math.round(S.pos.y - g2 - EYE));
       document.getElementById('hhV').textContent = Math.round(S.v*3.6);
-      const hd = ((S.yaw*180/Math.PI) % 360 + 360) % 360; document.getElementById('hhH').textContent = Math.round(hd) + '° ' + dirs[Math.round(hd/45) % 8];
+      const hd = ((S.yaw*180/Math.PI) % 360 + 360) % 360; document.getElementById('hhH').textContent = Math.round(hd) + '° ' + IDI.dir[Math.round(hd/45) % 8];
       document.getElementById('hhS').textContent = S.pos.y - g2 - EYE < 0.3 ? (p === 0 ? `En tierra · pulsa 1 y ${TOUCH ? '▲' : 'W'} para despegar` : (S.rw > 6 ? `Rotor listo · ${TOUCH ? '▲' : 'W'} para despegar` : 'Arrancando rotor…')) : (p === 0 ? '¡Sin potencia, descenso!' : (S.v < 1 && fwd === 0 ? (TOUCH ? 'En el sitio · empuja el joystick hacia arriba para avanzar' : 'En el sitio · inclina el morro hacia delante para avanzar') : ''));
       beacon.visible = Math.floor(performance.now()/600) % 2 === 0;
     }
@@ -4247,7 +4311,7 @@ vec3 emC = vec3(0.0);
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aSeed', new THREE.BufferAttribute(sd, 4)); g.setAttribute('aEnd', new THREE.BufferAttribute(en, 1));
       rainMesh = new THREE.LineSegments(g, rainMat); rainMesh.frustumCulled = false; rainMesh.visible = false; rainMesh.renderOrder = 5; scene.add(rainMesh);
     }
-    function wxTarget(n = S.n, yr = YEAR){ const t = new Date(), today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()); let d = Date.UTC(yr, 0, n), note = ''; if (d > today + 15*864e5){ d = Date.UTC(yr - 1, 0, n); note = ' (sin previsión: mismo día de ' + (yr - 1) + ')'; } return {d, note, age:(today - d)/864e5}; }
+    function wxTarget(n = S.n, yr = YEAR){ const t = new Date(), today = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()); let d = Date.UTC(yr, 0, n), note = ''; if (d > today + 15*864e5){ d = Date.UTC(yr - 1, 0, n); note = ' ' + IDI.f('(sin previsión: mismo día de {0})', yr - 1); } return {d, note, age:(today - d)/864e5}; }
     const wxLoading = new Map();
     async function wxLoad(tg, quiet){   // descarga (una vez) los datos horarios de un día; quiet: sin avisos en el panel (precarga)
       const k = ymd(tg.d); if (W.data.has(k)) return true; if (wxLoading.has(k)) return wxLoading.get(k);
@@ -4257,13 +4321,13 @@ vec3 emC = vec3(0.0);
         for (const url of tries){
           for (let a = 0; a < 3; a++){   // reintenta si Open-Meteo está saturado (HTTP 429/5xx; límite de 600 peticiones por minuto)
             try { const r = await fetch(url);
-              if (r.status === 429 || r.status >= 500){ msg = 'servidor saturado, HTTP ' + r.status; if (!quiet){ W.status = 'Open-Meteo saturado, reintentando…'; wxUi(); } await new Promise(res => setTimeout(res, 1500*(a + 1))); continue; }
+              if (r.status === 429 || r.status >= 500){ msg = IDI.t('servidor saturado') + ', HTTP ' + r.status; if (!quiet){ W.status = 'Open-Meteo saturado, reintentando…'; wxUi(); } await new Promise(res => setTimeout(res, 1500*(a + 1))); continue; }
               if (!r.ok) throw new Error('HTTP ' + r.status);
-              const j = await r.json(); if (!j.hourly || !j.hourly.time || !j.hourly.time.length) throw new Error('sin datos'); W.data.set(k, j.hourly); return true; }
-            catch (e){ msg = e.message || 'sin conexión'; console.warn('Meteorología', e); break; }
+              const j = await r.json(); if (!j.hourly || !j.hourly.time || !j.hourly.time.length) throw new Error(IDI.t('sin datos')); W.data.set(k, j.hourly); return true; }
+            catch (e){ msg = e.message || IDI.t('sin conexión'); console.warn('Meteorología', e); break; }
           }
         }
-        if (!quiet) W.status = 'Sin datos del tiempo (' + msg + ')'; return false; })();
+        if (!quiet) W.status = IDI.t('Sin datos del tiempo') + ' (' + msg + ')'; return false; })();
       wxLoading.set(k, job); const ok = await job; wxLoading.delete(k); return ok;
     }
     async function wxEnsure(){
@@ -4292,8 +4356,7 @@ vec3 emC = vec3(0.0);
       if (!W.on){ i.textContent = 'Desactivada (cielo despejado)'; return; }
       if (W.status){ i.textContent = W.status; return; }
       const c = W.cur; if (c === NEUTRAL){ i.textContent = 'Sin datos'; return; }
-      const D8 = ['N','NE','E','SE','S','SO','O','NO'];
-      i.textContent = (c.temp === null ? '' : Math.round(c.temp) + ' °C · ') + 'nubes ' + Math.round(c.cc*100) + ' % · viento ' + c.wind.toFixed(1).replace('.', ',') + ' m/s del ' + D8[Math.round(c.dir/45) % 8] + ' · lluvia ' + c.precip.toFixed(1).replace('.', ',') + ' mm/h' + (c.thunder ? ' · ⚡ tormenta' : '') + (c.vis < 2000 ? ' · niebla' : '') + W.note + ' · datos Open-Meteo.com';
+      i.textContent = (c.temp === null ? '' : Math.round(c.temp) + ' °C · ') + IDI.f('nubes {0} % · viento {1} m/s del {2} · lluvia {3} mm/h', Math.round(c.cc*100), IDI.n(c.wind, 1), IDI.dir[Math.round(c.dir/45) % 8], IDI.n(c.precip, 1)) + (c.thunder ? ' · ⚡ ' + IDI.t('tormenta') : '') + (c.vis < 2000 ? ' · ' + IDI.t('niebla') : '') + W.note + ' · ' + IDI.t('datos Open-Meteo.com');
     }
     function wxToggle(){ W.on = !W.on; if (W.on){ ensureRain(); wxEnsure(); } else { W.cur = NEUTRAL; W.last = null; } wxUi(); apply(true); }
     // --- luz y ambiente ---
@@ -4355,8 +4418,7 @@ vec3 emC = vec3(0.0);
     }
     // --- interfaz ---
     const fmt = h => h === null ? '—' : String(Math.floor(h)).padStart(2,'0') + ':' + String(Math.floor((h % 1)*60)).padStart(2,'0');
-    const DIRS = ['N','NE','E','SE','S','SO','O','NO'];
-    const dateTxt = () => new Date(Date.UTC(YEAR, 0, S.n)).toLocaleDateString('es-ES', {day:'numeric', month:'long', timeZone:'UTC'}) + (YEAR !== new Date().getFullYear() ? ' ' + YEAR : '');
+    const dateTxt = () => new Date(Date.UTC(YEAR, 0, S.n)).toLocaleDateString(IDI.loc, {day:'numeric', month:'long', timeZone:'UTC'}) + (YEAR !== new Date().getFullYear() ? ' ' + YEAR : '');
     let rs = null, rsN = -1;
     function ui(full){
       if (full){
@@ -4366,13 +4428,14 @@ vec3 emC = vec3(0.0);
         document.querySelectorAll('#sol [data-n]').forEach(b => b.classList.toggle('on', +b.dataset.n === S.n));
       }
       el('solH').value = S.h; el('solClock').textContent = fmt(S.h) + ' (UTC+' + sunAt(S.n, S.h).off + ')';
-      { const mb = el('menuBar'), t = '☰ Menú · ' + (S.elev > 0 ? '☀ ' : '🌙 ') + new Date(Date.UTC(YEAR, 0, S.n)).toLocaleDateString('es-ES', {day:'numeric', month:'short', timeZone:'UTC'}).replace('.', '') + ' · ' + fmt(S.h);   // la barra minimizada muestra el día y la hora del soleamiento
+      { const mb = el('menuBar'), t = IDI.t('☰ Menú') + ' · ' + (S.elev > 0 ? '☀ ' : '🌙 ') + new Date(Date.UTC(YEAR, 0, S.n)).toLocaleDateString(IDI.loc, {day:'numeric', month:'short', timeZone:'UTC'}).replace('.', '') + ' · ' + fmt(S.h);   // la barra minimizada muestra el día y la hora del soleamiento
         if (S.on && mb.textContent !== t) mb.textContent = t; }
       const [r1, r2] = rs || [null, null], hrs = (r1 !== null && r2 !== null) ? r2 - r1 : 0;
-      el('solInfo').innerHTML = (S.elev > 0 ? '☀' : '🌙') + ' Altura ' + S.elev.toFixed(0) + '° · Azimut ' + S.az.toFixed(0) + '° ' + DIRS[Math.round(S.az/45) % 8] +
-        '<br>🌙 Luna ' + PHN[Math.round(S.ph*8) % 8] + ' · ' + Math.round(S.ill*100) + ' % · ' + (S.moonE > 0 ? 'sobre el horizonte' : 'bajo el horizonte') + '<br>Amanece ' + fmt(r1) + ' · Anochece ' + fmt(r2) + ' · ' + Math.floor(hrs) + ' h ' + String(Math.round((hrs % 1)*60)).padStart(2,'0') + ' min de sol';
+      el('solInfo').innerHTML = (S.elev > 0 ? '☀' : '🌙') + ' ' + IDI.f('Altura {0}° · Azimut {1}° {2}', S.elev.toFixed(0), S.az.toFixed(0), IDI.dir[Math.round(S.az/45) % 8]) +
+        '<br>🌙 ' + IDI.f('Luna {0} · {1} % · {2}', IDI.t(PHN[Math.round(S.ph*8) % 8]), Math.round(S.ill*100), IDI.t(S.moonE > 0 ? 'sobre el horizonte' : 'bajo el horizonte')) + '<br>' + IDI.f('Amanece {0} · Anochece {1} · {2} h {3} min de sol', fmt(r1), fmt(r2), Math.floor(hrs), String(Math.round((hrs % 1)*60)).padStart(2,'0'));
     }
-    const setRate = v => { S.rate = Math.pow(360, v/100); const r = S.rate; el('solSpV').textContent = (r >= 60 ? (r/60).toFixed(1).replace('.', ',') + ' h/s' : Math.round(r) + ' min/s') + ' · día en ' + Math.round(1440/r) + ' s'; };
+    const setRate = v => { S.rate = Math.pow(360, v/100); const r = S.rate; el('solSpV').textContent = (r >= 60 ? IDI.n(r/60, 1) + ' h/s' : Math.round(r) + ' min/s') + ' · ' + IDI.f('día en {0} s', Math.round(1440/r)); };
+    IDI.al.push(() => { if (S.on) ui(true); wxUi(); setRate(+el('solSp').value); });
     function start(){
       S.on = true; ensureLamps(); grp.visible = true; el('sol').hidden = false; el('bSol').classList.add('on'); el('panel').classList.add('solon'); if (COMPACT.matches) setMin(true);   // móvil/tablet: el menú se minimiza del todo a una barra «Menú» (pantalla despejada); al abrirlo salen los controles del soleamiento arriba y el menú debajo
       el('bSh').classList.add('on'); apply(true); ui(true); setRate(+el('solSp').value);
@@ -4467,7 +4530,8 @@ vec3 emC = vec3(0.0);
   for (const ev of ['pointerdown', 'wheel', 'touchstart']) canvas.addEventListener(ev, paraVuelo, {passive:true});
   const RECO = window.RECORRIDOS || {B:'https://sebastiangil.app/biniorella-plantas-b.html', C:'https://sebastiangil.app/biniorella-plantas-c.html'}, puerta = document.getElementById('puerta');
   if (!EMBED) setInterval(() => { let k = null; if (!HELI.active) for (const q of ['B', 'C']){ const [tE, tN] = VUELOS[q], p = L(tE, tN, 0), t = controls.target; if (RECO[q] && Math.hypot(t.x - p.x, t.z - p.z) < 45 && camera.position.distanceTo(t) < 130) k = q; }
-    if (k && puerta.dataset.k !== k){ puerta.dataset.k = k; puerta.href = RECO[k]; puerta.textContent = '🚪 Entrar en Biniorella ' + (k === 'B' ? 1 : 2) + ' ›'; } puerta.classList.toggle('on', !!k); puerta.tabIndex = k ? 0 : -1; }, 250);
+    if (k && puerta.dataset.k !== k){ puerta.dataset.k = k; puerta.href = IDI.url(RECO[k]); puerta.textContent = '🚪 Entrar en Biniorella ' + (k === 'B' ? 1 : 2) + ' ›'; } puerta.classList.toggle('on', !!k); puerta.tabIndex = k ? 0 : -1; }, 250);
+  IDI.al.push(() => { buildLines(); document.getElementById('dist').textContent = META.dist.toLocaleString(IDI.loc); delete puerta.dataset.k; });   // al cambiar de idioma: rótulos, distancia y enlace
   document.querySelectorAll('#irs button').forEach(b => b.onclick = () => volar(b.dataset.ir));
   document.getElementById('v3d').onclick = () => { paraVuelo(); view3d(); };
   document.getElementById('vTop').onclick = () => { paraVuelo(); viewTop(); };
@@ -4501,7 +4565,7 @@ vec3 emC = vec3(0.0);
     const off0 = camera.position.clone().sub(controls.target), t0 = performance.now(); let down = null;
     canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
     canvas.addEventListener('pointerup', e => {
-      if (down && Math.hypot(e.clientX-down[0], e.clientY-down[1]) < 8){ const u = new URL(window.VIEWER_URL || location.href); u.searchParams.delete('embed'); window.open(u.toString(), '_blank', 'noopener'); }
+      if (down && Math.hypot(e.clientX-down[0], e.clientY-down[1]) < 8){ const u = new URL(window.VIEWER_URL || location.href); u.searchParams.delete('embed'); window.open(IDI.url(u.toString()), '_blank', 'noopener'); }
       down = null;
     });
     (function loop(){ requestAnimationFrame(loop); if (window.__FUERA) return;
@@ -4514,7 +4578,7 @@ vec3 emC = vec3(0.0);
   (function loop(){ requestAnimationFrame(loop); const dt = clock.getDelta(); wn.offset.x += dt*0.004; wn.offset.y += dt*0.002; if (!HELI.active) controls.update(); HELI.step(dt); LIFE.update(dt); if (!HELI.active){ const dd = camera.position.distanceTo(controls.target), nd = Math.min(6, Math.max(.8, dd*.05)); if (Math.abs(nd - camera.near) > camera.near*.08){ camera.near = nd; camera.updateProjectionMatrix(); }
     const cq = Math.min(1, Math.max(0, (dd - 170)/330)); U.uCer.value = .12 + .88*cq; for (const m of (window.__marcas || [])){ const dm = camera.position.distanceTo(m.base), v = showLab && dm > 240, e = Math.min(1, Math.max(.14, dm/1900)); m.s.userData.m = 1; m.e0 = m.e0 || m.s.scale.clone(); m.y0 = m.y0 === undefined ? m.s.position.y - m.base.y : m.y0; m.s.scale.copy(m.e0).multiplyScalar(e); m.s.position.y = m.base.y + m.y0*e; m.pole.scale.setScalar(e); m.pole.visible = v; m.s.visible = v; }
     for (const l of labels) if (l.isSprite && !l.userData.m){ const u = l.userData; u.e0 = u.e0 || l.scale.clone(); const dl = camera.position.distanceTo(l.position); l.scale.copy(u.e0).multiplyScalar(Math.min(1, Math.max(.04, dl/3300))); l.visible = showLab && dl > 230; } } fitShadow(); SOL.update(dt); if (HELI.active) HELI.render(); else renderer.render(scene, camera); })();
-})().catch(e => { setLoad('Error al cargar el 3D: ' + e.message); console.error(e); });
+})().catch(e => { setLoad(IDI.t('Error al cargar el 3D:') + ' ' + e.message); console.error(e); });
 </script>
 <!-- Visitas ASG: el mismo contador que el resto de la web; dentro de otra página (visor incrustado) no cuenta -->
 <script>
