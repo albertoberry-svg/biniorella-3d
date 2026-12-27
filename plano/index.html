@@ -4496,6 +4496,8 @@ vec3 emC = vec3(0.0);
   const clock = new THREE.Clock();
   if (EMBED){
     controls.enabled = !!window.VIEWER_URL; if (window.VIEWER_URL) canvas.style.touchAction = 'none';
+    // en la ficha de la propiedad (VIEWER_URL) da la vuelta despacio; se para mientras se arrastra y sigue a los 4 s
+    let gira = true, tGira = 0, tAnt = performance.now(); controls.addEventListener('start', () => { gira = false; clearTimeout(tGira); }); controls.addEventListener('end', () => { clearTimeout(tGira); tGira = setTimeout(() => { gira = true; }, 4000); });
     const off0 = camera.position.clone().sub(controls.target), t0 = performance.now(); let down = null;
     canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
     canvas.addEventListener('pointerup', e => {
@@ -4504,7 +4506,8 @@ vec3 emC = vec3(0.0);
     });
     (function loop(){ requestAnimationFrame(loop); if (window.__FUERA) return;
       const a = Math.sin((performance.now()-t0)/1000*0.25)*0.28;
-      if (window.VIEWER_URL) controls.update(); else { camera.position.copy(controls.target).add(off0.clone().applyAxisAngle(up, a)); camera.lookAt(controls.target); }
+      const ahora = performance.now(), dg = Math.min(.1, (ahora - tAnt)/1000); tAnt = ahora;
+      if (window.VIEWER_URL){ if (gira) camera.position.sub(controls.target).applyAxisAngle(up, dg*.11).add(controls.target); controls.update(); } else { camera.position.copy(controls.target).add(off0.clone().applyAxisAngle(up, a)); camera.lookAt(controls.target); }
       wn.offset.x += 0.00004; renderer.render(scene, camera); })();
     return;
   }
