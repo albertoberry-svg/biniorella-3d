@@ -2546,7 +2546,7 @@ const baja = async (n, m) => { for (let k = 0;; k++){ const u = asset(n); try { 
 { const c = THREE.TextureLoader.prototype.load; THREE.TextureLoader.prototype.load = function(u, ok, p, no){ const L = this, t = new THREE.Texture(); let k = 0; const va = () => c.call(L, k % 2 ? otra(u) : u, x => { t.image = x.image; t.format = x.format; t.needsUpdate = true; ok && ok(t); }, p, e => { if (++k > 4 || /^(data|blob):/.test(u)) return no ? no(e) : console.error('textura', u.slice(0, 120)); espera(k).then(va); }); t.onUpdate = () => { t.onUpdate = null; t.image = null; }; va(); return t; }; }
 if (EMBED) document.documentElement.classList.add('embed');
 const INFO = {
-  A:{name:"PARCELA A", soc:"Biniorella 3", real:"219.454 m²", color:"#b05ad0", sold:true},
+  A:{name:"PARCELA A", soc:"Biniorella III", real:"219.454 m²", color:"#b05ad0", sold:true},
   B:{name:"PARCELA B", soc:"Biniorella I", real:"200.506 m²", color:"#ff8a1a"},
   C:{name:"PARCELA C", soc:"Biniorella II", real:"200.759 m²", color:"#00e5ff"}
 };
